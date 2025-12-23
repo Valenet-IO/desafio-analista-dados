@@ -36,30 +36,30 @@
 <p>A padaria <strong>Pão &amp; Pão</strong> está passando por uma unificação dos seus sistemas.<br>
 Atualmente, os dados estão espalhados em quatro fontes distintas, cada uma representando um sistema diferente:</p>
 <ol>
-<li><a href="/dados/menu.csv"><code class="notranslate">menu.csv</code></a> - Cardápio da padaria <strong>Pão &amp; Pão</strong>.</li>
-<li><a href="/dados/clientes.json"><code class="notranslate">clientes.json</code></a> - Lista de clientes da padaria <strong>Pão &amp; Pão</strong>.</li>
-<li><a href="/dados/Vendas.html"><code class="notranslate">Vendas.html</code></a> - Página com todas as vendas da padaria durante o primeiro trimestre de 2025.</li>
-<li><a href="/dados/membros.json"><code class="notranslate">membros.json</code></a> - Assinaturas do programa de clientes premium da padaria, que concede benefícios aos assinantes e impacta regras de pontuação e métricas.</li>
+<li><a href="/desafio-analista-dados/dados/menu.csv"><code class="notranslate">menu.csv</code></a> - Cardápio da padaria <strong>Pão &amp; Pão</strong>.</li>
+<li><a href="/desafio-analista-dados/dados/clientes.json"><code class="notranslate">clientes.json</code></a> - Lista de clientes da padaria <strong>Pão &amp; Pão</strong>.</li>
+<li><a href="/desafio-analista-dados/dados/Vendas.html"><code class="notranslate">Vendas.html</code></a> - Página com todas as vendas da padaria durante o primeiro trimestre de 2025.</li>
+<li><a href="/desafio-analista-dados/dados/membros.json"><code class="notranslate">membros.json</code></a> - Assinaturas do programa de clientes premium da padaria, que concede benefícios aos assinantes e impacta regras de pontuação e métricas.</li>
 </ol>
 <p>Para dar início a esse processo, você deve extrair os dados desses sistemas, organizar e desenvolver consultas de métricas e criar um painel do Power BI.</p>
 <h3>Definição dos dados</h3>
 <ul>
 <li>A propriedade <code class="notranslate">cliente_id</code> nos dados de assinaturas corresponde ao <code class="notranslate">id</code> dos dados de clientes.</li>
-<li>A coluna <code class="notranslate">produto</code> da página de vendas é o <code class="notranslate">item_id</code> presente no cardápio (<a href="/dados/menu.csv"><code class="notranslate">menu.csv</code></a>).</li>
+<li>A coluna <code class="notranslate">produto</code> da página de vendas é o <code class="notranslate">item_id</code> presente no cardápio (<a href="/desafio-analista-dados/dados/menu.csv"><code class="notranslate">menu.csv</code></a>).</li>
 <li>A coluna <code class="notranslate">cliente</code> da página de vendas é o <code class="notranslate">nome</code> do cliente.</li>
-<li>O SGBD utilizado é de livre escolha, mas indicamos o uso do SQL Server. Para uma imagem Docker do SQL Server, veja o diretório <a href="./recursos/sql-server/">"recursos/sql-server"</a> desse repositório.</li>
+<li>O SGBD utilizado é de livre escolha, mas indicamos o uso do SQL Server. Para uma imagem Docker do SQL Server, veja o diretório <a href="https://github.com/Valenet-IO/desafio-analista-dados/tree/main/recursos/sql-server" target="_blank">"recursos/sql-server"</a> desse repositório.</li>
 </ul>
 <h3>Python (ETL)</h3>
 <ol>
-<li>Extraia os dados contidos em <a href="/dados/clientes.json"><code class="notranslate">clientes.json</code></a> para uma tabela SQL dedicada.</li>
-<li>Extraia os dados contidos em <a href="/dados/membros.json"><code class="notranslate">membros.json</code></a> para uma tabela SQL dedicada.</li>
-<li>Extraia os dados contidos em <a href="/dados/menu.csv"><code class="notranslate">menu.csv</code></a> para uma tabela SQL dedicada.</li>
-<li>Extraia os dados contidos em <a href="/dados/Vendas.html"><code class="notranslate">Vendas.html</code></a> para uma tabela SQL dedicada.</li>
+<li>Extraia os dados contidos em <a href="/desafio-analista-dados/dados/clientes.json"><code class="notranslate">clientes.json</code></a> para uma tabela SQL dedicada.</li>
+<li>Extraia os dados contidos em <a href="/desafio-analista-dados/dados/membros.json"><code class="notranslate">membros.json</code></a> para uma tabela SQL dedicada.</li>
+<li>Extraia os dados contidos em <a href="/desafio-analista-dados/dados/menu.csv"><code class="notranslate">menu.csv</code></a> para uma tabela SQL dedicada.</li>
+<li>Extraia os dados contidos em <a href="/desafio-analista-dados/dados/Vendas.html"><code class="notranslate">Vendas.html</code></a> para uma tabela SQL dedicada.</li>
 </ol>
 <h4>Regras</h4>
 <ul>
 <li>Os dados de cada arquivo <code class="notranslate">.json</code> e <code class="notranslate">.csv</code> devem ser obtidos a partir de uma requisição HTTP.</li>
-<li>Você deve fazer a extração dos dados de <a href="/dados/Vendas.html"><code class="notranslate">Vendas.html</code></a> usando técnicas de web scraping.</li>
+<li>Você deve fazer a extração dos dados de <a href="/desafio-analista-dados/dados/Vendas.html"><code class="notranslate">Vendas.html</code></a> usando técnicas de web scraping.</li>
 <li>A extração dos dados deve levar em conta os melhores tipos de dado adequados do ponto de vista semântico e de precisão para cada informação.</li>
 <li>Os dados entre as tabelas devem estar relacionados entre si quando aplicável, a partir de chaves estrangeiras.</li>
 <li>Os dados devem ser tratados para evitar duplicatas.</li>
