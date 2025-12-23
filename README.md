@@ -17,10 +17,10 @@ Para dar início a esse processo, você deve extrair os dados desses sistemas, o
  - O SGBD utilizado é de livre escolha, mas indicamos o uso do SQL Server. Para uma imagem Docker do SQL Server, veja o diretório ["recursos/sql-server"](./recursos/sql-server/) desse repositório.
 
 ### Python (ETL)
- 1. Extraia os dados contidos em [`clientes.json`](/dados/clientes.json) para uma tabela SQL dedicada.
- 2. Extraia os dados contidos em [`membros.json`](/dados/membros.json) para uma tabela SQL dedicada.
- 3. Extraia os dados contidos em [`menu.csv`](/dados/menu.csv) para uma tabela SQL dedicada.
- 4. Extraia os dados contidos em [`Vendas.html`](/dados/Vendas.html) para uma tabela SQL dedicada.
+ 1. Usando um HTTP request, extraia os dados contidos em [`clientes.json`](https://valenet-io.github.io/desafio-analista-dados/dados/clientes.json) para uma tabela SQL dedicada.
+ 2. Usando um HTTP request, extraia os dados contidos em [`membros.json`](https://valenet-io.github.io/desafio-analista-dados/dados/membros.json) para uma tabela SQL dedicada.
+ 3. Faça o download do arquivo [`menu.csv`](https://github.com/Valenet-IO/desafio-analista-dados/blob/main/dados/menu.csv) e depois extraia seus dados para uma tabela SQL dedicada.
+ 4. Usando web scraping, extraia os dados contidos em [`Vendas.html`](https://valenet-io.github.io/desafio-analista-dados/dados/Vendas.html) para uma tabela SQL dedicada.
 
 #### Regras
  - Os dados de cada arquivo `.json` e `.csv` devem ser obtidos a partir de uma requisição HTTP.
